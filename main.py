@@ -18,13 +18,18 @@ Concentrate total: 10.00 g (top 1.00 g + heart 2.50 g + base 6.50 g).
 DILUTION: Add 40.00 g perfumer's alcohol (95% ethanol) to the 10 g concentrate = 50 g EDP at 20%.
 MIX: Weigh base notes first, then heart, then top, into a clean glass bottle. Add the alcohol, cap tightly and shake 2 minutes.
 MACERATE: Rest 4 weeks in a cool, dark place; shake once a week. Chill 24 hours, filter if cloudy, then rest 48 hours before wearing.
-PATCH TEST: Dab one drop of the diluted blend on the inner forearm and wait 24 hours. If redness or itching appears, do not wear it. Keep out of eyes and off broken skin; keep away from children and sunlight."""
+PATCH TEST: Dab one drop of the diluted blend on the inner forearm and wait 24 hours. If redness or itching appears, do not wear it. Never wear the undiluted concentrate. Keep out of eyes and off broken skin; keep away from children and sunlight."""
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer only accepts UTF-8 text of 1-1000 chars.
+    assert 1 <= len(FORMULA) <= 1000, f"formula is {len(FORMULA)} chars, must be 1-1000"
+    assert FORMULA.strip(), "formula must not be only whitespace"
     output_path = Path("/output/entry.txt")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(FORMULA, encoding="utf-8")
+    written = output_path.read_text(encoding="utf-8")
+    assert written == FORMULA, "read-back mismatch on /output/entry.txt"
     print(f"Wrote {len(FORMULA)} characters to {output_path}")
 
 
