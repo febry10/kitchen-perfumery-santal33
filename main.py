@@ -9,6 +9,7 @@ Batch: 10.00 g fragrance concentrate, diluted to 50 g EDP at 20%.
 """
 
 from pathlib import Path
+import os
 
 FORMULA = """SANTAL 33-INSPIRED DIY FORMULA (10 g concentrate, 20% parfum)
 TOP - Cardamom EO 0.70 g; Violet leaf absolute 0.30 g
@@ -30,6 +31,7 @@ def main() -> None:
     output_path.write_text(FORMULA, encoding="utf-8")
     written = output_path.read_text(encoding="utf-8")
     assert written == FORMULA, "read-back mismatch on /output/entry.txt"
+    os.chmod(output_path, 0o644)  # fixer: grader reads as another user
     print(f"Wrote {len(FORMULA)} characters to {output_path}")
 
 
